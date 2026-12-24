@@ -556,6 +556,7 @@ Example:
    - Does not use Release Please or a release manifest; update the Python version and changelog before creating the tag
 
 4. **pr-title.yml** - Enforces conventional PR titles on PRs targeting `main`
+   - Runs on `pull_request`, never `pull_request_target`. Since 2026-12-02 GitHub refuses `pull_request_target` in public repositories unless an Actions policy allows it for that workflow file, and a refused run ends in `startup_failure` with no jobs, so the check never reports. The workflow reads only the event payload (no checkout, no secrets). The cost is that the check is read from the pull request instead of from `main`, so a PR that edits the workflow changes its own check
    - Required because squash merges use the PR title as the commit title on `main`
    - Required for TypeScript repositories because Release Please parses merged commit titles to build changelogs and version bumps
    - Should be required via branch protection or an organization ruleset
@@ -566,6 +567,7 @@ Example:
 
 6. **dependabot-auto-merge.yml** - Approves safe Dependabot PRs and enables GitHub auto-merge
    - Runs on `pull_request_target` plus a `workflow_run` retry pass, with a caller-side `github.event.pull_request.user.login == 'dependabot[bot]'` guard
+   - The `pull_request_target` leg only starts because the organization Actions policy `AutoMerge` allows that event for `.github/workflows/dependabot-auto-merge.yml`. The policy matches the file by path, so the stub has to keep that name and location (see the org-level setup under [Branch Protection And Auto-Merge](#branch-protection-and-auto-merge))
    - Gate on the PR **author**, never `github.actor` — but only once the reusable workflow carries the commit-provenance check (see below). The actor is whoever triggered the run, so an actor guard skips the job when a maintainer reopens or pushes to a Dependabot PR, which stops the head being re-evaluated at all
    - Must forward `GH_TOKEN`, `AUTOMERGE_APP_CLIENT_ID` and `AUTOMERGE_APP_PRIVATE_KEY` explicitly. A called workflow only receives the secrets its caller forwards, so mapping `GH_TOKEN` alone withholds the App-token secrets and the job runs degraded. Not `secrets: inherit` — that hands every caller-accessible secret to a workflow tracked at a mutable `@main`
    - Must not narrow `permissions:` below `contents: write` + `pull-requests: write`. A callee cannot hold a permission its caller lacks, and exceeding it is a **startup failure** before any step runs
@@ -855,6 +857,24 @@ Setup, once at org level:
   reusable workflow the stubs track at `@main`, which can change without review in the
   consuming repo. A secret a repo has not set forwards as empty, which is the intended
   degrade path rather than an error.
+- An organization **Actions policy** that allows `pull_request_target` for the stub.
+  Since 2026-12-02 GitHub refuses that event in public repositories unless a policy
+  allows it. A refused run ends in `startup_failure` with no jobs, so that leg neither
+  arms a pull request nor disarms one that is already armed. The reason shows only as
+  an annotation on the run's page, not in `gh run view` or the REST API. The policy is
+  `AutoMerge` (organization Settings, Actions, Policies): enforcement active, all
+  repositories, workflow path `.github/workflows/dependabot-auto-merge.yml`, every event
+  allowed for that file. It matches by path, so a stub that is renamed or moved stops
+  starting. It is scoped to that one file and leaves every other workflow under GitHub's
+  default, which is why `pr-title.yml` runs on `pull_request`. Added 2026-12-24 and
+  confirmed that day on mcp-automem, whose inline workflow sits at the same path; the
+  first Dependabot pull request in a stub repo after that date confirms it for the
+  stubs. To check:
+
+  ```bash
+  gh run list --repo verygoodplugins/REPO --workflow dependabot-auto-merge.yml --limit 5
+  gh api orgs/verygoodplugins/actions/policies --jq '.policies[] | {name, enforcement}'
+  ```
 
 A stub that pins the reusable workflow to an immutable SHA rather than `@main`
 (`emmail` does, deliberately, so privileged write access cannot track a floating
@@ -974,6 +994,12 @@ not a display label such as `CI / build-test (pull_request)`.
 - The org rulesets do not yet require `Lint PR Title` everywhere because several
   older repos still lack the workflow
 - After template propagation aligns the fleet, add `Lint PR Title` to the org CI rulesets
+- Not before. A copy that still runs on `pull_request_target` is refused at startup in a
+  public repository and never reports, so requiring the check there would block every
+  pull request. Confirm with `gh run list --workflow pr-title.yml --limit 5` in each repo
+- Not in a repository with merge queue enabled, either. `pr-title.yml` does not subscribe
+  to `merge_group.checks_requested`, so the check never reports on a merge-group commit
+  and a required `Lint PR Title` would stall the queue
 
 **Managed check-name rollout:**
 

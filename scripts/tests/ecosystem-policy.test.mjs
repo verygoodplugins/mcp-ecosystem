@@ -739,3 +739,21 @@ test("renders go-aware monorepo workflows for whatsapp-mcp style repos", () => {
     /GOOS=linux GOARCH=amd64/,
   );
 });
+
+// GitHub refuses `pull_request_target` in public repositories unless an Actions policy
+// allows it for that workflow file. A refused run ends in `startup_failure` with no jobs,
+// so the check never reports and nothing on the pull request says why. Anchored to a
+// trigger line so the comment in the template explaining this does not match.
+test("PR title workflow runs on pull_request, never pull_request_target", () => {
+  for (const type of ["typescript", "python"]) {
+    const workflow = renderManagedFiles({
+      name: `mcp-${type}-sample`,
+      type,
+      templateTier: "compatible",
+      propagate: true,
+    })[".github/workflows/pr-title.yml"];
+
+    assert.match(workflow, /^on:\n  pull_request:\n/m, type);
+    assert.doesNotMatch(workflow, /^\s+pull_request_target:/m, type);
+  }
+});

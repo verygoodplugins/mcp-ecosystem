@@ -1,7 +1,13 @@
 name: PR Title
 
+# `pull_request`, not `pull_request_target`. Since 2026-12-02 GitHub refuses
+# `pull_request_target` in public repositories unless an Actions policy allows it for
+# this file, and a refused run ends in `startup_failure` with no jobs, so the check
+# never reports. This workflow reads only the event payload: no checkout, no secrets.
+# The cost of `pull_request` is that the check is read from the pull request, so a PR
+# that edits this file changes its own check.
 on:
-  pull_request_target:
+  pull_request:
     types:
       - opened
       - edited
