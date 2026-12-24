@@ -44,9 +44,12 @@ jobs:
         with:
           persist-credentials: false
 
+      # The Node version the managed servers build on (config/ecosystem-policy.json).
+      # The propagation refreshes their lockfiles with this Node's npm, and Node 22's
+      # npm 10 crashes on mcp-pirsch's lockfile, which blocked every dry run.
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
-          node-version: "22"
+          node-version: "24"
 
       - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
         with:
