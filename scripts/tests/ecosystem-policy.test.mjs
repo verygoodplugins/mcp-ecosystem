@@ -742,9 +742,9 @@ test("renders go-aware monorepo workflows for whatsapp-mcp style repos", () => {
 
 // The propagation workflow refreshes each server's lockfile with whatever npm its Node
 // ships. On Node 22 that is npm 10, which crashes on mcp-pirsch's lockfile ("Cannot read
-// properties of null (reading 'edgesOut')") and blocked every weekly dry run from
-// 2026-11-14 on. The managed servers build on the policy's Node version, so the workflow
-// that rewrites their lockfiles has to run it too.
+// properties of null (reading 'edgesOut')"). That failed every run of the workflow from
+// 2026-09-07 to 2026-12-21. The managed servers build on the policy's Node version, so
+// the workflow that rewrites their lockfiles has to run it too.
 test("propagation workflow runs a Node version the policy targets", () => {
   const workflow = fs.readFileSync(
     ".github/workflows/propagate-templates.yml",
