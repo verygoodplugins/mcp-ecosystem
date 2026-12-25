@@ -4,19 +4,19 @@ Shared infrastructure, templates, and standards for Very Good Plugins MCP server
 
 ## Our MCP Servers
 
-| Server                                                            | Description                           | npm/PyPI                                                                                       | MCP Registry |
-| ----------------------------------------------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------ |
-| [mcp-automem](https://github.com/verygoodplugins/mcp-automem)     | Graph-vector memory for AI assistants | [@verygoodplugins/mcp-automem](https://www.npmjs.com/package/@verygoodplugins/mcp-automem)     | ✅           |
-| [mcp-edd](https://github.com/verygoodplugins/mcp-edd)             | Easy Digital Downloads                | [@verygoodplugins/mcp-edd](https://www.npmjs.com/package/@verygoodplugins/mcp-edd)             | ✅           |
-| [mcp-evernote](https://github.com/verygoodplugins/mcp-evernote)   | Evernote note management              | [@verygoodplugins/mcp-evernote](https://www.npmjs.com/package/@verygoodplugins/mcp-evernote)   | ✅           |
-| [mcp-freescout](https://github.com/verygoodplugins/mcp-freescout) | FreeScout helpdesk integration        | [@verygoodplugins/mcp-freescout](https://www.npmjs.com/package/@verygoodplugins/mcp-freescout) | ✅           |
-| [mcp-local-wp](https://github.com/verygoodplugins/mcp-local-wp)   | WordPress via Local by Flywheel       | [@verygoodplugins/mcp-local-wp](https://www.npmjs.com/package/@verygoodplugins/mcp-local-wp)   | ✅           |
-| [mcp-pirsch](https://github.com/verygoodplugins/mcp-pirsch)       | Pirsch Analytics integration          | [@verygoodplugins/mcp-pirsch](https://www.npmjs.com/package/@verygoodplugins/mcp-pirsch)       | ✅           |
-| [mcp-toggl](https://github.com/verygoodplugins/mcp-toggl)         | Toggl Track time tracking             | [@verygoodplugins/mcp-toggl](https://www.npmjs.com/package/@verygoodplugins/mcp-toggl)         | ✅           |
-| mcp-ical                                                          | macOS Calendar integration            | PyPI                                                                                           | ✅           |
-| telegram-mcp                                                      | Telegram messaging                    | PyPI                                                                                           | ✅           |
-| whatsapp-mcp                                                      | WhatsApp messaging                    | GitHub Release                                                                                 | ✅           |
-| streamdeck-mcp                                                    | Elgato Stream Deck control            | PyPI                                                                                           | ✅           |
+| Server                                                              | Description                               | npm/PyPI                                                                                       | MCP Registry |
+| ------------------------------------------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------ |
+| [mcp-automem](https://github.com/verygoodplugins/mcp-automem)       | Graph-vector memory for AI assistants     | [@verygoodplugins/mcp-automem](https://www.npmjs.com/package/@verygoodplugins/mcp-automem)     | ✅            |
+| [mcp-edd](https://github.com/verygoodplugins/mcp-edd)               | Easy Digital Downloads                    | [@verygoodplugins/mcp-edd](https://www.npmjs.com/package/@verygoodplugins/mcp-edd)             | ✅            |
+| [mcp-evernote](https://github.com/verygoodplugins/mcp-evernote)     | Evernote note management                  | [@verygoodplugins/mcp-evernote](https://www.npmjs.com/package/@verygoodplugins/mcp-evernote)   | ✅            |
+| [mcp-freescout](https://github.com/verygoodplugins/mcp-freescout)   | FreeScout helpdesk integration            | [@verygoodplugins/mcp-freescout](https://www.npmjs.com/package/@verygoodplugins/mcp-freescout) | ✅            |
+| [mcp-local-wp](https://github.com/verygoodplugins/mcp-local-wp)     | WordPress via Local by Flywheel           | [@verygoodplugins/mcp-local-wp](https://www.npmjs.com/package/@verygoodplugins/mcp-local-wp)   | ✅            |
+| [mcp-pirsch](https://github.com/verygoodplugins/mcp-pirsch)         | Pirsch Analytics integration              | [@verygoodplugins/mcp-pirsch](https://www.npmjs.com/package/@verygoodplugins/mcp-pirsch)       | ✅            |
+| [mcp-toggl](https://github.com/verygoodplugins/mcp-toggl)           | Toggl Track time tracking                 | [@verygoodplugins/mcp-toggl](https://www.npmjs.com/package/@verygoodplugins/mcp-toggl)         | Not listed   |
+| [mcp-wp](https://github.com/verygoodplugins/mcp-wp)                 | WordPress REST API (fork, in development) | Not published                                                                                  | Not listed   |
+| [whatsapp-mcp](https://github.com/verygoodplugins/whatsapp-mcp)     | WhatsApp messaging                        | [GitHub Release](https://github.com/verygoodplugins/whatsapp-mcp/releases)                     | Not listed   |
+| [streamdeck-mcp](https://github.com/verygoodplugins/streamdeck-mcp) | Elgato Stream Deck control                | [streamdeck-mcp](https://pypi.org/project/streamdeck-mcp/)                                     | ✅            |
+| [robinhood-mcp](https://github.com/verygoodplugins/robinhood-mcp)   | Read-only Robinhood portfolio research    | [robinhood-mcp](https://pypi.org/project/robinhood-mcp/)                                       | ✅            |
 
 ## Repository Structure
 
