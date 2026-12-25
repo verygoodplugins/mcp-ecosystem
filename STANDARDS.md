@@ -540,6 +540,7 @@ Example:
    - Run tests
    - Build
    - Explicitly subscribes to `merge_group.checks_requested` so required checks run inside GitHub merge queue
+   - Declares top-level `permissions: contents: read`. Without it every job gets the repository's default token, which is read and write in most of our repos. A job that needs more adds its own job-level `permissions:` block; the generated jobs need none
 
 2. **release-please.yml** (TypeScript)
    - Triggered on push to main
