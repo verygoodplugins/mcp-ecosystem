@@ -344,6 +344,9 @@ on:
   merge_group:
     types: [checks_requested]
 
+permissions:
+  contents: read
+
 jobs:
   test:
     name: test
@@ -452,6 +455,9 @@ on:
   merge_group:
     types: [checks_requested]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 ${defaultsBlock}jobs:
   test:
@@ -1398,6 +1404,9 @@ on:
   merge_group:
     types: [checks_requested]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   version-consistency:
