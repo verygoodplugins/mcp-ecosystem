@@ -202,7 +202,7 @@
     "release-please-manifest": {
       "id": "release-please-manifest",
       "language": "typescript",
-      "managedFeatures": ["releaseWorkflow"],
+      "managedFeatures": ["releaseWorkflow", "releasePleaseConfig"],
       "workflowFile": ".github/workflows/release-please.yml",
       "requiredFiles": [
         "release-please-config.json",
@@ -223,7 +223,7 @@
     "release-please-manifest-extension": {
       "id": "release-please-manifest-extension",
       "language": "typescript",
-      "managedFeatures": ["releaseWorkflow"],
+      "managedFeatures": ["releaseWorkflow", "releasePleaseConfig"],
       "workflowFile": ".github/workflows/release-please.yml",
       "requiredFiles": [
         "release-please-config.json",

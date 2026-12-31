@@ -527,25 +527,27 @@ on:
 
 permissions:
   contents: read
-  security-events: write
 
 jobs:
   codeql:
     name: CodeQL Analysis
+    permissions:
+      contents: read
+      security-events: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@988661ebb5e81487b3fb31b2185d2856c0a10679 # v4
+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           languages: typescript${codeqlConfig}
 
       - name: Autobuild
-        uses: github/codeql-action/autobuild@988661ebb5e81487b3fb31b2185d2856c0a10679 # v4
+        uses: github/codeql-action/autobuild@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
 
       - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@988661ebb5e81487b3fb31b2185d2856c0a10679 # v4
+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
 
   audit:
     name: Dependency Audit
@@ -558,7 +560,7 @@ jobs:
           node-version: "24"
           cache: "npm"
 
-      - run: npm ci
+      - run: npm ci --ignore-scripts
 
       - name: Audit dependencies
         run: npm audit --audit-level=high
@@ -597,25 +599,27 @@ on:
 
 permissions:
   contents: read
-  security-events: write
 
 jobs:
   codeql:
     name: CodeQL Analysis
+    permissions:
+      contents: read
+      security-events: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@988661ebb5e81487b3fb31b2185d2856c0a10679 # v4
+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           languages: python
 
       - name: Autobuild
-        uses: github/codeql-action/autobuild@988661ebb5e81487b3fb31b2185d2856c0a10679 # v4
+        uses: github/codeql-action/autobuild@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
 
       - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@988661ebb5e81487b3fb31b2185d2856c0a10679 # v4
+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
 
   audit:
     name: Dependency Audit
@@ -628,7 +632,7 @@ jobs:
           python-version: "3.11"
 
       - name: Install pip-audit
-        run: pip install pip-audit
+        run: pip install pip-audit 'setuptools>=84.1.0'
 
       - name: Install package dependencies${pipWorkingDirectory}
         run: pip install -e .
@@ -651,7 +655,7 @@ jobs:
         run: pip install bandit
 
       - name: Run bandit
-        run: bandit -r ${banditTarget} -ll
+        run: bandit -r ${banditTarget}${banditTarget === "." ? " -x ./.venv" : ""} -ll
         continue-on-error: ${banditContinueOnError}
 `;
 }
@@ -814,14 +818,17 @@ function renderTypescriptReleaseMetadataFiles(targetRoot, server, profiles) {
     return {};
   }
 
-  return {
-    "release-please-config.json": renderTypescriptReleasePleaseConfig(),
+  const files = {
     ".release-please-manifest.json": `${JSON.stringify(
       { ".": packageJson.version },
       null,
       2,
     )}\n`,
   };
+  if (shouldManageFeature("releasePleaseConfig", server, profiles)) {
+    files["release-please-config.json"] = renderTypescriptReleasePleaseConfig();
+  }
+  return files;
 }
 
 function renderTypescriptReleasePleaseConfig() {
@@ -1502,28 +1509,33 @@ on:
 
 permissions:
   contents: read
-  security-events: write
 
 jobs:
   codeql-python:
     name: CodeQL Analysis (Python)
+    permissions:
+      contents: read
+      security-events: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@988661ebb5e81487b3fb31b2185d2856c0a10679 # v4
+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           languages: python
 
       - name: Autobuild
-        uses: github/codeql-action/autobuild@988661ebb5e81487b3fb31b2185d2856c0a10679 # v4
+        uses: github/codeql-action/autobuild@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
 
       - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@988661ebb5e81487b3fb31b2185d2856c0a10679 # v4
+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
 
   codeql-go:
     name: CodeQL Analysis (Go)
+    permissions:
+      contents: read
+      security-events: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -1531,13 +1543,13 @@ jobs:
         with:
           go-version: "${goVersion}"
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@988661ebb5e81487b3fb31b2185d2856c0a10679 # v4
+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           languages: go
       - name: Autobuild
-        uses: github/codeql-action/autobuild@988661ebb5e81487b3fb31b2185d2856c0a10679 # v4
+        uses: github/codeql-action/autobuild@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
       - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@988661ebb5e81487b3fb31b2185d2856c0a10679 # v4
+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
 
   python-audit:
     name: Python Dependency Audit

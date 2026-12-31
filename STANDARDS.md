@@ -700,6 +700,10 @@ Every managed repo should declare:
 - `propagate`
 - optional `allowOverrides`, `allowedPackageFiles`, `coverageTargets`, `dependabot`, or `codeqlConfigPath`
 
+AutoMem uses `allowOverrides: ["releasePleaseConfig"]` alongside its lint and
+test overrides to keep its release-specific launcher pins and template markers.
+Propagation still updates the release workflow and version manifest.
+
 `allowedPackageFiles` extends the secure package-file default (`dist/**`,
 `README.md`, `LICENSE`, and `CHANGELOG.md`); it never replaces that default.
 Each inventory value must exactly match an entry in `package.json.files`.
