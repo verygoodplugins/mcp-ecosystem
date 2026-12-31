@@ -34,6 +34,30 @@ function assertNoVersionUpdateWildcardGroup(dependabotConfig) {
   }
 }
 
+test("Stream Deck enforces both Python scans when workflows are regenerated", () => {
+  const files = renderManagedFiles(getServerConfig("streamdeck-mcp"));
+  const security = files[".github/workflows/security.yml"];
+
+  assert.match(security, /run: pip install pip-audit 'setuptools>=84\.1\.0'/);
+  assert.match(security, /run: pip-audit\n/);
+  assert.match(security, /run: bandit -r \. -x \.\/\.venv -ll\n/);
+  assert.doesNotMatch(security, /continue-on-error: true/);
+});
+
+test("other root scans retain Bandit's configured exclusions", () => {
+  const files = renderManagedFiles(getServerConfig("robinhood-mcp"));
+  assert.match(files[".github/workflows/security.yml"], /run: bandit -r \. -ll\n/);
+});
+
+test("AutoMem audits its lockfile without executing dependency scripts", () => {
+  const files = renderManagedFiles(getServerConfig("mcp-automem"));
+  const security = files[".github/workflows/security.yml"];
+
+  assert.match(security, /run: npm ci --ignore-scripts\n/);
+  assert.match(security, /run: npm audit --audit-level=high\n/);
+  assert.doesNotMatch(security, /continue-on-error: true/);
+});
+
 test("renders monorepo python managed files from inventory-style config", () => {
   const server = {
     name: "whatsapp-mcp",
@@ -327,6 +351,27 @@ test("writes manifest release metadata synchronized with package.json", () => {
     ).packages["."]["release-type"],
     "node",
   );
+});
+
+test("AutoMem keeps its launcher version updates during propagation", (t) => {
+  const repoRoot = fs.mkdtempSync(path.join(os.tmpdir(), "automem-release-"));
+  t.after(() => fs.rmSync(repoRoot, { recursive: true, force: true }));
+  const server = getServerConfig("mcp-automem");
+  const config = path.join(repoRoot, "release-please-config.json");
+  const original = JSON.stringify({ "extra-files": ["get.sh"] });
+  fs.writeFileSync(config, original);
+  fs.writeFileSync(path.join(repoRoot, "package.json"), '{"version":"1.2.3"}');
+
+  const files = writeManagedFiles({
+    repoRoot,
+    server,
+    profiles: resolveServerProfiles(server),
+  });
+
+  assert.equal(fs.readFileSync(config, "utf8"), original);
+  assert.equal(files["release-please-config.json"], undefined);
+  assert.equal(JSON.parse(files[".release-please-manifest.json"])["."], "1.2.3");
+  assert.ok(files[".github/workflows/release-please.yml"]);
 });
 
 test("renders structured docs dispatch for TypeScript releases when configured", () => {

@@ -691,7 +691,7 @@ fi
 
 # Check CodeQL action pin.
 if [[ -f "$REPO_ROOT/.github/workflows/security.yml" ]]; then
-    if grep -q 'github/codeql-action/.*@988661ebb5e81487b3fb31b2185d2856c0a10679' "$REPO_ROOT/.github/workflows/security.yml"; then
+    if grep -q 'github/codeql-action/.*@536ab0cf61cdc964bbc218ac93b5274e7c297b2c' "$REPO_ROOT/.github/workflows/security.yml"; then
         echo "✅ CodeQL Action v4 is SHA-pinned"
     else
         echo "⚠️  CodeQL Action should use the approved SHA pin"
