@@ -44,6 +44,11 @@ test("Stream Deck enforces both Python scans when workflows are regenerated", ()
   assert.doesNotMatch(security, /continue-on-error: true/);
 });
 
+test("other root scans retain Bandit's configured exclusions", () => {
+  const files = renderManagedFiles(getServerConfig("robinhood-mcp"));
+  assert.match(files[".github/workflows/security.yml"], /run: bandit -r \. -ll\n/);
+});
+
 test("AutoMem audits its lockfile without executing dependency scripts", () => {
   const files = renderManagedFiles(getServerConfig("mcp-automem"));
   const security = files[".github/workflows/security.yml"];

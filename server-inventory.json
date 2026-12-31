@@ -239,6 +239,7 @@
       "templateTier": "compatible",
       "propagate": true,
       "coverageTargets": ["."],
+      "banditExcludeVenv": true,
       "banditTarget": ".",
       "description": "Elgato Stream Deck USB control",
       "github": "https://github.com/verygoodplugins/streamdeck-mcp",

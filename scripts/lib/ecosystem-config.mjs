@@ -655,7 +655,7 @@ jobs:
         run: pip install bandit
 
       - name: Run bandit
-        run: bandit -r ${banditTarget}${banditTarget === "." ? " -x ./.venv" : ""} -ll
+        run: bandit -r ${banditTarget}${server.banditExcludeVenv ? " -x ./.venv" : ""} -ll
         continue-on-error: ${banditContinueOnError}
 `;
 }
